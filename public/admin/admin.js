@@ -47,8 +47,7 @@ function imageField(name, label, val = {}) {
     <img class="pv" src="${esc(val.url || PH)}" alt="معاينة">
     <div class="ctl"><input type="url" placeholder="رابط الصورة https://…" value="${esc(val.url || '')}" dir="ltr" data-url>
     <input type="hidden" data-ref value="${esc(val.ref || '')}">
-    <div class="row">${IMG_OK ? `<label class="btn sm sec" style="margin:0">رفع صورة<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" hidden data-file></label>` : ''}<button type="button" class="btn sm sec" data-clear>إزالة</button></div>
-    ${IMG_OK ? '' : '<small style="color:var(--muted)">رفع الملفات غير مفعّل (Cloudflare Images). الصق رابط صورة https.</small>'}</div></div></div>`;
+    <div class="file-controls"><label class="file-pick">اختيار صورة من الجهاز<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-file></label><button type="button" class="btn sm sec" data-clear>إزالة</button></div><small class="upload-state" aria-live="polite">JPG أو PNG أو WebP أو GIF — حتى 10 ميجابايت.</small></div></div>`;
 }
 function bindImages(root) {
   $$('.imgf', root).forEach((box) => {
@@ -57,13 +56,22 @@ function bindImages(root) {
     url.oninput = () => { pv.src = url.value || PH; ref.value = ''; };
     $('[data-clear]', box).onclick = () => { url.value = ''; ref.value = ''; pv.src = PH; };
     const f = $('[data-file]', box);
-    if (f) f.onchange = guard(async () => {
-      const file = f.files[0]; if (!file) return;
-      pv.style.opacity = .4;
+    if (f) f.onchange = async () => {
+      const file = f.files && f.files[0]; if (!file) return;
+      const state = $('.upload-state', box);
+      if (state) state.textContent = 'جاري رفع الصورة...';
+      pv.style.opacity = .4; f.disabled = true;
       const fd = new FormData(); fd.append('file', file);
-      try { const r = await api('/api/admin/upload', { method: 'POST', form: fd }); url.value = r.url; ref.value = r.ref; pv.src = r.url; toast('تم رفع الصورة — اضغط حفظ لنشرها'); }
-      finally { pv.style.opacity = 1; f.value = ''; }
-    });
+      try {
+        const r = await api('/api/admin/upload', { method: 'POST', form: fd });
+        url.value = r.url; ref.value = r.ref; pv.src = r.url;
+        if (state) state.textContent = 'تم رفع الصورة بنجاح. اضغط «حفظ ونشر» لحفظها بالموقع.';
+        toast('تم رفع الصورة — اضغط حفظ ونشر');
+      } catch (e) {
+        if (state) state.textContent = 'تعذر رفع الصورة: ' + e.message;
+        toast(e.message || 'فشل رفع الصورة', true);
+      } finally { pv.style.opacity = 1; f.disabled = false; f.value = ''; }
+    };
   });
 }
 const readImage = (root, name) => { const b = $(`[data-img="${name}"]`, root); return { url: $('[data-url]', b).value.trim(), ref: $('[data-ref]', b).value.trim() }; };
