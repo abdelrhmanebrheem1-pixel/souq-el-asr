@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development. Never commit .dev.vars.
+SETUP_TOKEN=change-me-to-a-long-random-string
+# Optional – enables real image uploads through Cloudflare Images:
+# CF_ACCOUNT_ID=
+# CF_IMAGES_TOKEN=
