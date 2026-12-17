@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 720" role="img" aria-label="فواكه وخضروات ومنتجات فلاحية">
+<defs>
+<linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F2E2"/><stop offset="1" stop-color="#E9DFC3"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9A6B3F"/><stop offset="1" stop-color="#6A4A2F"/></linearGradient>
+<radialGradient id="ap" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#E5533D"/><stop offset="1" stop-color="#A8261A"/></radialGradient>
+<radialGradient id="or" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFB347"/><stop offset="1" stop-color="#E07B12"/></radialGradient>
+<radialGradient id="to" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#F0553A"/><stop offset="1" stop-color="#B8301E"/></radialGradient>
+<radialGradient id="lm" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#FFF08A"/><stop offset="1" stop-color="#E3C21B"/></radialGradient>
+</defs>
+<rect width="600" height="720" fill="url(#bg)"/>
+<g opacity=".5" fill="none" stroke="#6B7F3A" stroke-width="3"><path d="M60 80c60-40 120-40 180 0M360 60c60-30 120-20 170 20"/><path d="M80 80l-12 22M120 62l-6 24M160 60v24M200 68l6 22M400 52l-10 20M440 46l-2 24M480 54l8 22"/></g>
+<!-- honey jar -->
+<g transform="translate(70 300)"><rect x="0" y="40" width="120" height="150" rx="22" fill="#D9921C"/><rect x="0" y="40" width="120" height="150" rx="22" fill="#F5C04A" opacity=".55"/><rect x="14" y="14" width="92" height="36" rx="8" fill="#6A4A2F"/><rect x="18" y="86" width="84" height="64" rx="8" fill="#FBF3DC"/><path d="M60 100c10 14 12 22 0 34-12-12-10-20 0-34z" fill="#D9921C"/><rect x="14" y="52" width="14" height="120" rx="7" fill="#fff" opacity=".25"/></g>
+<!-- olive oil bottle -->
+<g transform="translate(470 250)"><rect x="22" y="0" width="36" height="60" rx="8" fill="#41521F"/><path d="M22 52c0-10 36-10 36 0 24 18 30 36 30 70v110c0 14-12 24-24 24H16c-12 0-24-10-24-24V122c0-34 6-52 30-70z" fill="#6B7F3A"/><rect x="6" y="140" width="68" height="70" rx="6" fill="#FBF3DC"/><circle cx="40" cy="170" r="12" fill="#41521F"/><path d="M34 190h12" stroke="#41521F" stroke-width="4"/></g>
+<!-- cheese -->
+<g transform="translate(250 262)"><path d="M0 70L130 10l90 40v60H0z" fill="#F4D77B"/><path d="M0 70L130 10l90 40-130 40z" fill="#FBE9A0"/><path d="M90 90l130-40v60H90z" fill="#E7BF4F"/><circle cx="60" cy="96" r="8" fill="#D9A936"/><circle cx="150" cy="84" r="6" fill="#D9A936"/><circle cx="190" cy="94" r="9" fill="#C9962B"/></g>
+<!-- crate -->
+<g transform="translate(40 420)"><path d="M0 40h520l-30 230H30z" fill="url(#wood)"/><g stroke="#4B331F" stroke-width="5" opacity=".55"><path d="M10 105h500M20 170h480M26 232h468"/></g><rect x="0" y="22" width="520" height="30" rx="8" fill="#B07C4A"/><rect x="190" y="150" width="140" height="64" rx="8" fill="#FBF3DC"/><text x="260" y="192" font-family="Tahoma,Arial" font-size="30" font-weight="700" text-anchor="middle" fill="#14442E">سوق العصر</text></g>
+<!-- produce on top of crate -->
+<g>
+<ellipse cx="120" cy="470" rx="52" ry="48" fill="url(#ap)"/><path d="M120 424c2-14 10-22 22-26" stroke="#4B331F" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M130 420c16-14 30-8 34-2-10 12-26 14-34 2z" fill="#4F7A2F"/>
+<ellipse cx="205" cy="480" rx="48" ry="44" fill="url(#or)"/><circle cx="205" cy="438" r="5" fill="#4F7A2F"/>
+<ellipse cx="290" cy="486" rx="44" ry="40" fill="url(#to)"/><path d="M270 452c12 6 20 6 32 0-4 10-10 14-16 14s-12-4-16-14z" fill="#3F7A2A"/>
+<ellipse cx="372" cy="482" rx="50" ry="34" fill="url(#lm)" transform="rotate(-12 372 482)"/>
+<ellipse cx="455" cy="474" rx="48" ry="46" fill="url(#ap)"/><path d="M455 428c0-12 6-20 16-24" stroke="#4B331F" stroke-width="5" stroke-linecap="round" fill="none"/>
+<path d="M165 520c20-26 56-30 80-4 14 16 8 34-12 40-30 8-62-6-68-36z" fill="#4F7A2F"/><path d="M330 520c24-30 70-30 92 0 8 14-2 30-20 34-30 6-66-8-72-34z" fill="#3F6A25"/>
+<path d="M60 520c30-10 56 6 56 26 0 10-14 18-34 16-24-2-34-26-22-42z" fill="#6B7F3A"/>
+<rect x="200" y="540" width="26" height="70" rx="12" fill="#E8832B" transform="rotate(-18 213 575)"/><rect x="236" y="536" width="26" height="76" rx="12" fill="#F29A3E" transform="rotate(8 249 574)"/>
+</g>
+</svg>

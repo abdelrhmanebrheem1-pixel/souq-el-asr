@@ -1,0 +1,27 @@
+name = "souq-el-asr"
+main = "src/worker.ts"
+compatibility_date = "2025-01-15"
+
+# Static storefront + admin UI (public/). The Worker runs first so that
+# security headers are applied to everything and /api/* is handled by code.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+
+[[d1_databases]]
+binding = "DB"
+database_name = "souq-el-asr"
+# Replace with the id printed by:  npx wrangler d1 create souq-el-asr
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[vars]
+# Non-secret configuration. Secrets are set with `wrangler secret put`.
+CF_IMAGES_VARIANT = "public"
+SESSION_DAYS = "7"
+
+# Secrets (never commit values):
+#   SETUP_TOKEN        one-time token to create the first admin account
+#   CF_ACCOUNT_ID      Cloudflare account id        (optional, for image upload)
+#   CF_IMAGES_TOKEN    API token with Images:Edit   (optional, for image upload)

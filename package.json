@@ -1,0 +1,23 @@
+{
+  "name": "souq-el-asr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "سوق العصر | SOUQ EL ASR — Fresh food e-commerce on Cloudflare Workers + D1",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types test/run.ts",
+    "db:migrate:local": "wrangler d1 migrations apply souq-el-asr --local",
+    "db:migrate:remote": "wrangler d1 migrations apply souq-el-asr --remote"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0",
+    "wrangler": "^4.0.0"
+  },
+  "engines": {
+    "node": ">=22.6.0"
+  }
+}
