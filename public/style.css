@@ -200,3 +200,18 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-
   .wa-float span{display:none}.wa-float{padding:14px}
   .offer{flex-direction:column;text-align:center}
 }
+
+:root{--font-display:Tahoma,Arial,sans-serif;--font-body:Tahoma,Arial,sans-serif}
+body{font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.85}
+h1,h2,h3{font-family:Tahoma,Arial,sans-serif;font-weight:700}
+.top-note{font-size:1rem}.brand b{font-family:Tahoma,Arial,sans-serif;font-size:1.8rem}.brand small{font-size:.85rem}
+.cats-nav a,.search input,.search button,.cart-btn{font-size:1.05rem}
+.trust .wrap{font-size:1.05rem}.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
+.cat-tile b{font-size:1.2rem}.cat-tile small,.card .cat{font-size:1rem}
+.card h3{font-size:1.2rem;line-height:1.55}.price b{font-size:1.45rem}.price s,.price small{font-size:1rem}
+.btn{font-size:1.05rem;min-height:48px}.page-title,.pd h1{font-size:2.4rem}
+.pd .desc,.form label,.form input,.form select,.form textarea,.chip,.toolbar select,.toolbar input{font-size:1.05rem}
+.hero .wrap{grid-template-columns:1fr;padding-block:52px}.hero-copy{padding:0;max-width:850px}
+.hero h1{font-size:clamp(2.3rem,5vw,3.6rem)}.hero p{font-size:1.25rem;max-width:48ch}
+.arch{display:none!important}
+@media(max-width:700px){body{font-size:17px}.brand b{font-size:1.5rem}.hero .wrap{grid-template-columns:1fr;padding-block:36px}.hero-copy{padding:0}.card h3{font-size:1.08rem}.price b{font-size:1.25rem}.cat-tile b{font-size:1.1rem}.page-title,.pd h1{font-size:2rem}}
