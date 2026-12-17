@@ -107,7 +107,7 @@ views.home = async () => {
   const all = [...d.sections.flatMap((s) => s.items), ...d.featured, ...d.bestsellers, ...d.latest, ...d.offerProducts];
   const grid = (items) => `<div class="grid">${items.map(card).join('')}</div>`;
   const sec = (title, items, link) => items.length ? `<section class="section wrap"><div class="sec-head"><h2>${esc(title)}</h2>${link ? `<a href="${link}">عرض الكل ←</a>` : ''}</div>${grid(items)}</section>` : '';
-  const hero = S.hero_image_url || S.hero_fallback_url || '/img/hero-fallback.svg';
+  const hero = S.hero_image_url || '';
   const banners = (() => { try { return JSON.parse(S.banners || '[]'); } catch { return []; } })();
   const why = (() => { try { return JSON.parse(S.why_us || '[]'); } catch { return []; } })();
   const until = (iso) => iso ? `<span class="until">ينتهي ${new Date(iso).toLocaleDateString('ar-EG', { day: 'numeric', month: 'long' })}</span>` : '';
@@ -117,7 +117,7 @@ views.home = async () => {
   <section class="hero"><div class="wrap">
     <div class="hero-copy"><h1>${esc(S.hero_title)}</h1><p>${esc(S.hero_subtitle)}</p>
       <div class="hero-actions"><a class="btn alt" href="#/shop">تسوّق الآن</a>${wa ? `<a class="btn ghost" style="color:#fff;border-color:#fff" href="https://wa.me/${wa}" target="_blank" rel="noopener">اطلب عبر واتساب</a>` : ''}</div></div>
-    <div class="arch"><picture>${S.hero_image_mobile_url ? `<source media="(max-width:700px)" srcset="${esc(S.hero_image_mobile_url)}">` : ''}<img src="${esc(hero)}" alt="منتجات سوق العصر الطازجة" fetchpriority="high" id="hero-img"></picture></div>
+    ${hero ? `<div class="arch"><picture>${S.hero_image_mobile_url ? `<source media="(max-width:700px)" srcset="${esc(S.hero_image_mobile_url)}">` : ''}<img src="${esc(hero)}" alt="منتجات سوق العصر الطازجة" fetchpriority="high" id="hero-img"></picture></div>` : ''}
   </div></section>
   <div class="trust"><div class="wrap"><span>🌿 طازج يومياً</span><span>🚚 توصيل لباب البيت</span><span>🧼 نظافة وأمانة</span><span>💵 الدفع عند الاستلام</span></div></div>
   <section class="section wrap"><div class="sec-head"><h2>تسوّق حسب القسم</h2></div>
