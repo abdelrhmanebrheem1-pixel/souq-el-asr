@@ -33,8 +33,7 @@ export async function uploadImage(env: Env, file: File): Promise<{ url: string; 
   const data = (await res.json().catch(() => null)) as { success?: boolean; result?: { id: string; variants: string[] }; errors?: Array<{ code?: number; message?: string }> } | null;
   if (!res.ok || !data?.success || !data.result) {
     const reason = (data?.errors || []).map((e) => [e.code, e.message].filter(Boolean).join(': ')).filter(Boolean).join(' — ');
-    const detail = reason || `HTTP ${res.status}`;
-    throw new HttpError(502, `فشل رفع الصورة (${detail}). تأكد من صلاحية Cloudflare Images:Edit للمفتاح.`);
+    throw new HttpError(502, `فشل رفع الصورة: ${reason || `HTTP ${res.status}`}. راجع صلاحية Cloudflare Images:Edit.`);
   }
   const variant = env.CF_IMAGES_VARIANT || 'public';
   const url = data.result.variants.find((v) => v.endsWith('/' + variant)) || data.result.variants[0];
