@@ -30,8 +30,12 @@ export async function uploadImage(env: Env, file: File): Promise<{ url: string; 
     headers: { Authorization: `Bearer ${env.CF_IMAGES_TOKEN}` },
     body: fd,
   });
-  const data = (await res.json().catch(() => null)) as { success?: boolean; result?: { id: string; variants: string[] } } | null;
-  if (!res.ok || !data?.success || !data.result) throw new HttpError(502, 'فشل رفع الصورة إلى Cloudflare Images');
+  const data = (await res.json().catch(() => null)) as { success?: boolean; result?: { id: string; variants: string[] }; errors?: Array<{ code?: number; message?: string }> } | null;
+  if (!res.ok || !data?.success || !data.result) {
+    const reason = (data?.errors || []).map((e) => [e.code, e.message].filter(Boolean).join(': ')).filter(Boolean).join(' — ');
+    const detail = reason || `HTTP ${res.status}`;
+    throw new HttpError(502, `فشل رفع الصورة (${detail}). تأكد من صلاحية Cloudflare Images:Edit للمفتاح.`);
+  }
   const variant = env.CF_IMAGES_VARIANT || 'public';
   const url = data.result.variants.find((v) => v.endsWith('/' + variant)) || data.result.variants[0];
   if (!url) throw new HttpError(502, 'لم يتم إرجاع رابط للصورة');
