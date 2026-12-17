@@ -47,7 +47,7 @@ function imageField(name, label, val = {}) {
     <img class="pv" src="${esc(val.url || PH)}" alt="معاينة">
     <div class="ctl"><input type="url" placeholder="رابط الصورة https://…" value="${esc(val.url || '')}" dir="ltr" data-url>
     <input type="hidden" data-ref value="${esc(val.ref || '')}">
-    <div class="file-controls"><label class="file-pick">اختيار صورة من الجهاز<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-file></label><button type="button" class="btn sm sec" data-clear>إزالة</button></div><small class="upload-state" aria-live="polite">JPG أو PNG أو WebP أو GIF — حتى 10 ميجابايت.</small></div></div>`;
+    <div class="file-controls"><label class="file-pick">اختيار صورة من الجهاز<input type="file" accept="image/jpeg,image/png,image/webp,image/gif" data-file></label><button type="button" class="btn sm sec" data-clear>إزالة</button></div><small class="upload-state" aria-live="polite">JPG أو PNG أو WebP أو GIF — حتى 10 ميجابايت.</small></div></div></div>`;
 }
 function bindImages(root) {
   $$('.imgf', root).forEach((box) => {
