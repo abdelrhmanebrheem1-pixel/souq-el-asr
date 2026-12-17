@@ -201,17 +201,41 @@ footer .copy{border-top:1px solid rgba(255,255,255,.12);margin-top:28px;padding-
   .offer{flex-direction:column;text-align:center}
 }
 
+/* Final storefront typography and hero layout */
 :root{--font-display:Tahoma,Arial,sans-serif;--font-body:Tahoma,Arial,sans-serif}
-body{font-family:Tahoma,Arial,sans-serif;font-size:18px;line-height:1.85}
-h1,h2,h3{font-family:Tahoma,Arial,sans-serif;font-weight:700}
-.top-note{font-size:1rem}.brand b{font-family:Tahoma,Arial,sans-serif;font-size:1.8rem}.brand small{font-size:.85rem}
-.cats-nav a,.search input,.search button,.cart-btn{font-size:1.05rem}
-.trust .wrap{font-size:1.05rem}.sec-head h2{font-size:clamp(1.8rem,3.4vw,2.5rem)}
-.cat-tile b{font-size:1.2rem}.cat-tile small,.card .cat{font-size:1rem}
-.card h3{font-size:1.2rem;line-height:1.55}.price b{font-size:1.45rem}.price s,.price small{font-size:1rem}
-.btn{font-size:1.05rem;min-height:48px}.page-title,.pd h1{font-size:2.4rem}
-.pd .desc,.form label,.form input,.form select,.form textarea,.chip,.toolbar select,.toolbar input{font-size:1.05rem}
-.hero .wrap{grid-template-columns:1fr;padding-block:52px}.hero-copy{padding:0;max-width:850px}
-.hero h1{font-size:clamp(2.3rem,5vw,3.6rem)}.hero p{font-size:1.25rem;max-width:48ch}
-.arch{display:none!important}
-@media(max-width:700px){body{font-size:17px}.brand b{font-size:1.5rem}.hero .wrap{grid-template-columns:1fr;padding-block:36px}.hero-copy{padding:0}.card h3{font-size:1.08rem}.price b{font-size:1.25rem}.cat-tile b{font-size:1.1rem}.page-title,.pd h1{font-size:2rem}}
+html,body,body *{font-family:Tahoma,Arial,sans-serif!important}
+body{font-size:19px!important;line-height:1.8!important}
+h1,h2,h3,h4{font-family:Tahoma,Arial,sans-serif!important;font-weight:700!important}
+.hero .wrap{display:flex!important;flex-direction:column!important;align-items:center!important;gap:22px!important;padding:34px 0 30px!important}
+.hero-copy{width:100%;max-width:900px!important;text-align:center!important;padding:0!important}
+.hero h1{font-size:clamp(30px,5vw,46px)!important;line-height:1.4!important}
+.hero p{font-size:22px!important;line-height:1.8!important;max-width:48ch;margin:12px auto 22px!important}
+.hero-actions{justify-content:center!important}
+.arch{display:block!important;width:min(100%,980px)!important;aspect-ratio:16/6!important;height:auto!important;margin:0 auto!important;border:4px solid var(--cream)!important;border-radius:18px!important;overflow:hidden!important;background:transparent!important}
+.arch picture,.arch img{display:block!important;width:100%!important;height:100%!important}
+.arch img{object-fit:contain!important;background:transparent!important}
+.section{padding-top:42px!important}
+.sec-head h2{font-size:clamp(26px,3.5vw,34px)!important}
+.cat-grid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))!important;gap:20px!important}
+.cat-tile{padding:16px 10px!important;gap:12px!important}
+.cat-tile b{font-size:22px!important;line-height:1.55!important}
+.cat-tile small{font-size:17px!important}
+.cat-stamp{width:132px!important;height:132px!important}
+.card h3{font-size:20px!important;line-height:1.6!important}
+.card .cat,.price s,.price small{font-size:17px!important}
+.price b{font-size:23px!important}
+.btn,.chip,.toolbar select,.toolbar input,.form label,.form input,.form select,.form textarea{font-size:18px!important}
+@media(max-width:700px){
+ body{font-size:18px!important}
+ .hero .wrap{padding:24px 0 22px!important;gap:16px!important}
+ .hero h1{font-size:30px!important}
+ .hero p{font-size:19px!important}
+ .arch{width:100%!important;aspect-ratio:4/3!important;border-radius:14px!important}
+ .cat-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}
+ .cat-tile b{font-size:19px!important}
+ .cat-tile small{font-size:15px!important}
+ .cat-stamp{width:104px!important;height:104px!important}
+ .card h3{font-size:17px!important}
+ .price b{font-size:20px!important}
+ .section{padding-top:32px!important}
+}
