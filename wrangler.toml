@@ -13,7 +13,9 @@ database_name = "souq-el-asr"
 database_id = "366d9de7-e6d2-4304-928a-7a76ff2c3a7d"
 migrations_dir = "migrations"
 
+[[kv_namespaces]]
+binding = "IMAGE_STORE"
+id = "4a4f7748f0684e82a350ded9bfed3319"
+
 [vars]
-CF_ACCOUNT_ID = "870b72cb63d3bda6c11013a578000243"
-CF_IMAGES_VARIANT = "public"
 SESSION_DAYS = "7"
