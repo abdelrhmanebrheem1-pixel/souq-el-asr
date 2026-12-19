@@ -28,7 +28,7 @@ function withSecurity(res: Response, url: URL): Response {
 }
 
 async function route(req: Request, env: Env, url: URL): Promise<Response> {
-  const path = url.pathname.replace(/\/+$/, '') || '/';
+  const path = url.pathname.replace(/\\/+$/, '') || '/';
   if (path.startsWith('/api/')) {
     try {
       const res = (path.startsWith('/api/admin') ? await handleAdmin(req, env, url, path) : await handlePublic(req, env, url, path));
@@ -38,6 +38,19 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       console.error('Unhandled error', e);
       return json({ error: 'حدث خطأ غير متوقع. حاول مرة أخرى.' }, 500);
     }
+  }
+  const media = url.pathname.match(/^\\/media\\/([0-9a-f-]{36})$/i);
+  if (media) {
+    if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
+    const { value, metadata } = await env.IMAGE_STORE.getWithMetadata(media[1], 'arrayBuffer');
+    if (!value) return new Response('Not Found', { status: 404 });
+    return new Response(req.method === 'HEAD' ? null : value, {
+      headers: {
+        'Content-Type': metadata?.contentType || 'application/octet-stream',
+        'Cache-Control': 'public, max-age=31536000, immutable',
+        'X-Content-Type-Options': 'nosniff',
+      },
+    });
   }
   if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
   if (url.pathname === '/admin') return Response.redirect(url.origin + '/admin/', 301);
