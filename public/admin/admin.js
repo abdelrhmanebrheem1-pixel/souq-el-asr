@@ -90,7 +90,7 @@ async function start() {
   try { const m = await api('/api/admin/me'); ME = m.user; UNITS = m.units; STATUS = m.statuses; IMG_OK = m.images_configured; return layout(); } catch { /* not logged in */ }
   const st = await fetch('/api/admin/status').then((r) => r.json()).catch(() => ({}));
   const setup = st.needs_setup;
-  $('#root').innerHTML = `<div class="login"><h1>لوحة تحكم زيزو أونلاين 🌿</h1><form class="card" id="lf" style="display:grid;gap:12px">
+  $('#root').innerHTML = `<div class="login"><h1>لوحة تحكم هايبر الطاهرة 🌿</h1><form class="card" id="lf" style="display:grid;gap:12px">
     <h2 style="margin:0">${setup ? 'إنشاء حساب المدير' : 'تسجيل الدخول'}</h2>
     ${setup ? '<div class="note">أول استخدام: أدخل رمز الإعداد (SETUP_TOKEN) الذي ضبطته كسر في Cloudflare.</div><label class="f">رمز الإعداد<input name="setup_token" type="password" required autocomplete="off" dir="ltr"></label>' : ''}
     <label class="f">اسم المستخدم<input name="username" required autocomplete="username" dir="ltr"></label>
@@ -110,7 +110,7 @@ async function start() {
 const TABS = [['stats', 'الإحصائيات'], ['orders', 'الطلبات'], ['products', 'المنتجات'], ['categories', 'الأقسام'], ['offers', 'العروض والخصومات'], ['customers', 'العملاء'], ['media', 'صور الموقع والبنرات'], ['settings', 'إعدادات المتجر']];
 const VIEWS = {};
 function layout() {
-  $('#root').innerHTML = `<div class="top"><div class="bar"><h1>لوحة تحكم زيزو أونلاين 🌿</h1><span class="who">${esc(ME.display_name || ME.username)}</span><a class="btn sm sec" href="/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#9fb59a">المتجر</a><button class="btn sm sec" id="pw" style="background:transparent;color:#fff;border-color:#9fb59a">كلمة المرور</button><button class="btn sm" id="out" style="background:#0D2F20">خروج</button></div>
+  $('#root').innerHTML = `<div class="top"><div class="bar"><h1>لوحة تحكم هايبر الطاهرة 🌿</h1><span class="who">${esc(ME.display_name || ME.username)}</span><a class="btn sm sec" href="/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#9fb59a">المتجر</a><button class="btn sm sec" id="pw" style="background:transparent;color:#fff;border-color:#9fb59a">كلمة المرور</button><button class="btn sm" id="out" style="background:#0D2F20">خروج</button></div>
     <nav class="nav" aria-label="التنقل">${TABS.map(([k, l]) => `<button data-t="${k}">${l}</button>`).join('')}</nav></div><main id="view"></main>`;
   $('.nav').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) location.hash = '#' + b.dataset.t; };
   $('#out').onclick = guard(async () => { await api('/api/admin/logout', { method: 'POST', body: {} }); ME = null; start(); });
@@ -353,7 +353,7 @@ VIEWS.settings = async (el) => {
   <div class="card"><h3>التوصيل والطلبات</h3><div class="grid3"><label class="f">رسوم التوصيل الافتراضية<input id="s_delivery_fee" type="number" min="0" step="0.5" value="${esc(s.delivery_fee)}"></label><label class="f">توصيل مجاني فوق (0 = غير مفعّل)<input id="s_free_delivery_over" type="number" min="0" value="${esc(s.free_delivery_over)}"></label><label class="f">الحد الأدنى للطلب<input id="s_min_order" type="number" min="0" value="${esc(s.min_order)}"></label></div><label class="f" style="margin-top:10px">معلومات التوصيل<textarea id="s_delivery_info" rows="2">${esc(s.delivery_info)}</textarea></label>
     <h3 style="margin-top:14px">مناطق التوصيل (اختياري — إذا أضفت مناطق يختار العميل منها)</h3><div id="areas">${areas.map(areaRow).join('')}</div><button class="btn sm sec" id="addarea">+ منطقة</button></div>
   <div class="card"><h3>طرق الدفع</h3>${pms.map((m) => `<label class="chk" style="margin:6px 0"><input type="checkbox" data-pm="${esc(m.code)}" ${m.enabled ? 'checked' : ''}> ${esc(m.label)}</label>`).join('')}<small style="color:var(--muted)">الطرق المفعّلة تظهر للعميل في صفحة إتمام الطلب. الدفع الإلكتروني الفعلي غير مدمج — تُسجَّل الطريقة فقط ويؤكدها فريقك.</small></div>
-  <div class="card"><h3>لماذا زيزو أونلاين؟ (الصفحة الرئيسية)</h3><div id="whys">${why.map(whyRow).join('')}</div><button class="btn sm sec" id="addwhy">+ ميزة</button></div>
+  <div class="card"><h3>لماذا هايبر الطاهرة؟ (الصفحة الرئيسية)</h3><div id="whys">${why.map(whyRow).join('')}</div><button class="btn sm sec" id="addwhy">+ ميزة</button></div>
   <button class="btn" id="ssave" style="min-width:200px">حفظ الإعدادات</button>`;
   el.onclick = (e) => { if (e.target.dataset.rm !== undefined) e.target.closest('.area-row').remove(); };
   $('#addarea').onclick = () => $('#areas').insertAdjacentHTML('beforeend', areaRow());
