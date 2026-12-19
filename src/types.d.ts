@@ -12,12 +12,15 @@ interface D1Database {
   batch<T = unknown>(statements: D1PreparedStatement[]): Promise<D1Result<T>[]>;
 }
 interface Fetcher { fetch(input: Request | string, init?: RequestInit): Promise<Response> }
+interface KVNamespace {
+  put(key: string, value: ArrayBuffer | ArrayBufferView | string, options?: { metadata?: Record<string, string> }): Promise<void>;
+  getWithMetadata<T = Record<string, string>>(key: string, type: 'arrayBuffer'): Promise<{ value: ArrayBuffer | null; metadata: T | null }>;
+  delete(key: string): Promise<void>;
+}
 interface Env {
   DB: D1Database;
   ASSETS: Fetcher;
+  IMAGE_STORE: KVNamespace;
   SETUP_TOKEN?: string;
-  CF_ACCOUNT_ID?: string;
-  CF_IMAGES_TOKEN?: string;
-  CF_IMAGES_VARIANT?: string;
   SESSION_DAYS?: string;
 }
