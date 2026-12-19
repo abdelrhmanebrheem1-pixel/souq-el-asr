@@ -119,9 +119,9 @@ views.home = async () => {
       <div class="hero-actions"><a class="btn alt" href="#/shop">تسوّق الآن</a>${wa ? `<a class="btn ghost" style="color:#fff;border-color:#fff" href="https://wa.me/${wa}" target="_blank" rel="noopener">اطلب عبر واتساب</a>` : ''}</div></div>
     ${hero ? `<div class="arch"><picture>${S.hero_image_mobile_url ? `<source media="(max-width:700px)" srcset="${esc(S.hero_image_mobile_url)}">` : ''}<img src="${esc(hero)}" alt="منتجات زيزو أونلاين" fetchpriority="high" id="hero-img"></picture></div>` : ''}
   </div></section>
-  <div class="trust"><div class="wrap"><span>🌿 طازج يومياً</span><span>🚚 توصيل لباب البيت</span><span>🧼 نظافة وأمانة</span><span>💵 الدفع عند الاستلام</span></div></div>
-  <section class="section wrap"><div class="sec-head"><h2>تسوّق حسب القسم</h2></div>
-    <div class="cat-grid">${CATS.map((c) => `<a class="cat-tile" href="#/shop?category=${c.id}"><span class="cat-stamp">${c.image_url ? img(c.image_url, c.name_ar) : `<span class="ph">${esc(c.name_ar[0])}</span>`}</span><b>${esc(c.name_ar)}</b><small>${nf.format(c.product_count)} منتج</small></a>`).join('')}</div></section>
+  <div class="trust"><div class="wrap"><span>🛒 كل احتياجات البيت</span><span>🏷️ عروض وخصومات</span><span>🚚 توصيل لباب البيت</span><span>💵 طرق دفع مريحة</span></div></div>
+  <section class="section wrap"><div class="sec-head"><h2>أقسام زيزو أونلاين هايبر</h2><p>اختار القسم وتسوّق كل احتياجاتك بسهولة</p></div>
+    <div class="cat-grid">${CATS.map((c) => `<a class="cat-tile" href="#/shop?category=${c.id}"><span class="cat-stamp">${c.image_url ? img(c.image_url, c.name_ar) : `<span class="ph">${esc(c.name_ar[0])}</span>`}</span><b>${esc(c.name_ar)}</b><small>تسوّق القسم</small></a>`).join('')}</div></section>
   ${d.offers.length || d.offerProducts.length ? `<section class="section wrap" id="offers"><div class="sec-head"><h2>عروض وخصومات</h2><a href="#/shop?on_sale=1">كل العروض ←</a></div>
     ${d.offers.length ? `<div class="offer-band">${d.offers.map((o) => `<div class="offer">${o.image_url ? img(o.image_url, o.title) : ''}<div><h3>${esc(o.title)}</h3>${o.description ? `<p>${esc(o.description)}</p>` : ''}${until(o.ends_at)}</div></div>`).join('')}</div>` : ''}
     ${d.offerProducts.length ? grid(d.offerProducts) : ''}</section>` : ''}
