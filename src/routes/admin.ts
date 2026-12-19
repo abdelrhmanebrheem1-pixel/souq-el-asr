@@ -88,7 +88,7 @@ export async function handleAdmin(req: Request, env: Env, url: URL, path: string
     const fd = await req.formData().catch(() => null);
     const f = fd?.get('file');
     if (!f || typeof f === 'string') throw new HttpError(400, 'لم يتم اختيار ملف');
-    return json(await uploadImage(env, f as File), 201);
+    return json(await uploadImage(env, f as File, url.origin), 201);
   }
 
   if (path === '/api/admin/stats' && m === 'GET') return json(await stats(env));
