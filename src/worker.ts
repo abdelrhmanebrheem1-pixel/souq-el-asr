@@ -39,7 +39,7 @@ async function route(req: Request, env: Env, url: URL): Promise<Response> {
       return json({ error: 'حدث خطأ غير متوقع. حاول مرة أخرى.' }, 500);
     }
   }
-  const media = url.pathname.match(/^\\/media\\/([0-9a-f-]{36})$/i);
+  const media = url.pathname.match(/^\/media\/([0-9a-f-]{36})$/i);
   if (media) {
     if (req.method !== 'GET' && req.method !== 'HEAD') return new Response('Method Not Allowed', { status: 405 });
     const { value, metadata } = await env.IMAGE_STORE.getWithMetadata(media[1], 'arrayBuffer');
