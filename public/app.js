@@ -41,13 +41,13 @@ const unitInfo = (p, unit) => (unit === p.unit ? { step: p.qty_step, min: p.min_
 /* ---------- shell ---------- */
 function shell(content) {
   const logo = S.logo_url ? `<img src="${esc(S.logo_url)}" alt="${esc(S.store_name)}" data-fb>` :
-    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#14442E"/><path d="M32 50V30M32 38c-9 0-13-6-13-12 8 0 13 4 13 12zM32 32c8 0 12-5 12-11-7 0-12 4-12 11z" fill="none" stroke="#F6F1E4" stroke-width="3" stroke-linecap="round"/></svg>`;
+    `<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="32" fill="#152B4A"/><path d="M14 18h5l4 23h23l5-17H22M27 49a2 2 0 1 0 0 .1M43 49a2 2 0 1 0 0 .1" fill="none" stroke="#E5B544" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   const wa = waNum(S.whatsapp);
   return `
   <header class="site-header">
     <div class="wrap head-row">
       <a class="brand" href="#/" aria-label="${esc(S.store_name)}">${logo}<span><b>${esc(S.store_name)}</b><small>${esc(S.store_name_en)}</small></span></a>
-      <form class="search" id="hsearch" role="search"><label class="sr" for="hq">بحث</label><input id="hq" type="search" placeholder="ابحث عن منتج… تفاح، جبنة، عسل" autocomplete="off"><button aria-label="بحث">🔍</button></form>
+      <form class="search" id="hsearch" role="search"><label class="sr" for="hq">بحث</label><input id="hq" type="search" placeholder="ابحث عن منتجات الهايبر…" autocomplete="off"><button aria-label="بحث">🔍</button></form>
       <a class="cart-btn" href="#/cart" aria-label="السلة"><span aria-hidden="true">🧺</span><span class="lbl">السلة</span><span class="n" id="cart-n">${nf.format(cart.length)}</span></a>
     </div>
     <nav class="cats-nav" aria-label="الأقسام"><div class="wrap">
@@ -117,7 +117,7 @@ views.home = async () => {
   <section class="hero"><div class="wrap">
     <div class="hero-copy"><h1>${esc(S.hero_title)}</h1><p>${esc(S.hero_subtitle)}</p>
       <div class="hero-actions"><a class="btn alt" href="#/shop">تسوّق الآن</a>${wa ? `<a class="btn ghost" style="color:#fff;border-color:#fff" href="https://wa.me/${wa}" target="_blank" rel="noopener">اطلب عبر واتساب</a>` : ''}</div></div>
-    ${hero ? `<div class="arch"><picture>${S.hero_image_mobile_url ? `<source media="(max-width:700px)" srcset="${esc(S.hero_image_mobile_url)}">` : ''}<img src="${esc(hero)}" alt="منتجات سوق العصر الطازجة" fetchpriority="high" id="hero-img"></picture></div>` : ''}
+    ${hero ? `<div class="arch"><picture>${S.hero_image_mobile_url ? `<source media="(max-width:700px)" srcset="${esc(S.hero_image_mobile_url)}">` : ''}<img src="${esc(hero)}" alt="منتجات زيزو أونلاين" fetchpriority="high" id="hero-img"></picture></div>` : ''}
   </div></section>
   <div class="trust"><div class="wrap"><span>🌿 طازج يومياً</span><span>🚚 توصيل لباب البيت</span><span>🧼 نظافة وأمانة</span><span>💵 الدفع عند الاستلام</span></div></div>
   <section class="section wrap"><div class="sec-head"><h2>تسوّق حسب القسم</h2></div>
