@@ -1,11 +1,11 @@
 -- Default store configuration + the four initial categories.
 -- No products, orders, customers or statistics are seeded.
 INSERT OR IGNORE INTO settings (key, value) VALUES
- ('store_name','سوق العصر'),
- ('store_name_en','SOUQ EL ASR'),
- ('tagline','من أرضنا لبيتك'),
+ ('store_name','زيزو أونلاين'),
+ ('store_name_en','ZIZO ONLINE'),
+ ('tagline','كل احتياجاتك في مكان واحد'),
  ('description','فواكه وخضروات طازجة، وجبن وألبان بلدي، ومنتجات فلاحية أصيلة من الريف المصري إلى باب بيتك.'),
- ('about','سوق العصر متجر متخصص في الفواكه والخضروات الطازجة والمنتجات الفلاحية الأصيلة. نختار منتجاتنا بعناية من المزارع والقرى مباشرة، ونجهّزها بنظافة وأمانة لتصل إليك طازجة كما لو اشتريتها بنفسك من السوق.'),
+ ('about','زيزو أونلاين متجر متخصص في الفواكه والخضروات الطازجة والمنتجات الفلاحية الأصيلة. نختار منتجاتنا بعناية من المزارع والقرى مباشرة، ونجهّزها بتسوق بسهولة لتصل إليك طازجة كما لو اشتريتها بنفسك من السوق.'),
  ('phone',''),
  ('whatsapp',''),
  ('address',''),
@@ -14,8 +14,8 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
  ('tiktok',''),
  ('youtube',''),
  ('logo_url',''),
- ('hero_title','طازج من الأرض… لباب بيتك'),
- ('hero_subtitle','فواكه، خضروات، جبنة قريش وبلدي، سمن فلاحي، عسل نحل وزيت زيتون بكر.'),
+ ('hero_title','كل اللي بيتك محتاجه… في مكان واحد'),
+ ('hero_subtitle','تسوق احتياجات البيت اليومية من منتجات غذائية ومشروبات ومنظفات وعناية شخصية وأكثر.'),
  ('hero_image_url',''),
  ('hero_image_mobile_url',''),
  ('hero_fallback_url','/img/hero-fallback.svg'),
@@ -27,7 +27,7 @@ INSERT OR IGNORE INTO settings (key, value) VALUES
  ('opening_hours','يومياً من 8 صباحاً حتى 10 مساءً'),
  ('payment_methods','[{"code":"cod","label":"الدفع عند الاستلام","enabled":true},{"code":"vodafone_cash","label":"فودافون كاش","enabled":false},{"code":"instapay","label":"إنستاباي","enabled":false}]'),
  ('banners','[]'),
- ('why_us','[{"title":"طازج كل يوم","text":"نستلم الفاكهة والخضار يومياً ونجهّز طلبك على أيدينا."},{"title":"من المزرعة مباشرة","text":"جبنة وسمن وعسل من منتجين فلاحين نثق في جودتهم."},{"title":"نظافة وأمانة","text":"تعبئة نظيفة، وميزان أمين، وأسعار واضحة قبل الطلب."},{"title":"توصيل لباب البيت","text":"اطلب من الموبايل واستلم طلبك في موعد يناسبك."}]');
+ ('why_us','[{"title":"اختيارات متنوعة","text":"تشكيلة متنوعة من المنتجات التي تحتاجها الأسرة يومياً."},{"title":"عروض وأسعار مميزة","text":"تابع عروضنا واكتشف قيمة أفضل مع كل طلب."},{"title":"نظافة وأمانة","text":"تصفح الأقسام والمنتجات وأكمل طلبك بخطوات بسيطة."},{"title":"خدمة توصيل","text":"اطلب من هاتفك واستلم مشترياتك حسب مناطق التوصيل المتاحة."}]');
 
 INSERT OR IGNORE INTO categories (id, name_ar, name_en, slug, description, sort_order) VALUES
  (1,'الفواكه','Fruits','fruits','فواكه طازجة موسمية ومستوردة عند توفرها',1),
