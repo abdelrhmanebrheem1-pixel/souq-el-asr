@@ -1,7 +1,7 @@
 :root{
-  --forest:#14442E;--forest-deep:#0D2F20;--olive:#6B7F3A;--olive-soft:#E4EAD2;
-  --cream:#F6F1E4;--paper:#FBF8F0;--bark:#6A4A2F;--honey:#C8912B;--ink:#1E2B22;--muted:#66705F;
-  --line:#E2DAC3;--white:#fff;--danger:#B3321F;--ok:#2F7A46;
+  --forest:#152B4A;--forest-deep:#0B1D35;--olive:#B88922;--olive-soft:#F5EBD2;
+  --cream:#F5F7FA;--paper:#FFFFFF;--bark:#334155;--honey:#E5B544;--ink:#182235;--muted:#64748B;
+  --line:#DCE3EC;--white:#fff;--danger:#B3321F;--ok:#2F7A46;
   --font-display:"Aref Ruqaa","Amiri","Traditional Arabic",serif;
   --font-body:"IBM Plex Sans Arabic","Noto Sans Arabic",Tahoma,"Segoe UI",sans-serif;
   --r-card:14px;--r-btn:10px;--shadow:0 1px 0 rgba(20,68,46,.06),0 8px 24px -14px rgba(20,68,46,.35);
