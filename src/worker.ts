@@ -28,7 +28,7 @@ function withSecurity(res: Response, url: URL): Response {
 }
 
 async function route(req: Request, env: Env, url: URL): Promise<Response> {
-  const path = url.pathname.replace(/\\/+$/, '') || '/';
+  const path = url.pathname.replace(/\/+$/, '') || '/';
   if (path.startsWith('/api/')) {
     try {
       const res = (path.startsWith('/api/admin') ? await handleAdmin(req, env, url, path) : await handlePublic(req, env, url, path));
