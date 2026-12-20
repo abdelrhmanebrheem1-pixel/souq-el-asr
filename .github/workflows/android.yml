@@ -18,6 +18,8 @@ jobs:
   android:
     runs-on: ubuntu-latest
     timeout-minutes: 35
+    env:
+      HAS_SIGNING: ${{ env.HAS_SIGNING == 'true' }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,7 +28,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: 22
-          cache: npm
 
       - name: Install dependencies
         run: npm install
@@ -43,7 +44,7 @@ jobs:
           java-version: '21'
 
       - name: Build signed Google Play AAB
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEYSTORE_PASSWORD != '' && secrets.KEY_ALIAS != '' && secrets.KEY_PASSWORD != '' }}
+        if: ${{ env.HAS_SIGNING == 'true' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
           KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
@@ -73,7 +74,7 @@ jobs:
           ./gradlew bundleRelease
 
       - name: Upload signed AAB
-        if: ${{ secrets.KEYSTORE_BASE64 != '' && secrets.KEYSTORE_PASSWORD != '' && secrets.KEY_ALIAS != '' && secrets.KEY_PASSWORD != '' }}
+        if: ${{ env.HAS_SIGNING == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: hyper-altahara-google-play-aab
@@ -82,13 +83,13 @@ jobs:
           retention-days: 14
 
       - name: Build test APK when signing secrets are not configured
-        if: ${{ secrets.KEYSTORE_BASE64 == '' || secrets.KEYSTORE_PASSWORD == '' || secrets.KEY_ALIAS == '' || secrets.KEY_PASSWORD == '' }}
+        if: ${{ env.HAS_SIGNING != 'true' }}
         run: |
           cd android
           ./gradlew assembleDebug
 
       - name: Upload test APK
-        if: ${{ secrets.KEYSTORE_BASE64 == '' || secrets.KEYSTORE_PASSWORD == '' || secrets.KEY_ALIAS == '' || secrets.KEY_PASSWORD == '' }}
+        if: ${{ env.HAS_SIGNING != 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: hyper-altahara-test-apk
