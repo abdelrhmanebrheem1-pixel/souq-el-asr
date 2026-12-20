@@ -16,13 +16,13 @@
     "@types/node": "^22.0.0",
     "typescript": "^5.6.0",
     "wrangler": "^4.0.0",
-    "@capacitor/cli": "^7.4.0"
+    "@capacitor/cli": "^8.0.0"
   },
   "engines": {
     "node": ">=22.6.0"
   },
   "dependencies": {
-    "@capacitor/core": "^7.4.0",
-    "@capacitor/android": "^7.4.0"
+    "@capacitor/core": "^8.0.0",
+    "@capacitor/android": "^8.0.0"
   }
 }
