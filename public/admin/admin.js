@@ -10,6 +10,43 @@ const dt = (iso) => iso ? new Date(iso).toLocaleString('ar-EG', { dateStyle: 'me
 const waLink = (p, text = '') => `https://wa.me/${String(p || '').replace(/\D/g, '').replace(/^0/, '20')}${text ? '?text=' + encodeURIComponent(text) : ''}`;
 const PH = '/img/placeholder.svg';
 let ME = null, UNITS = {}, STATUS = {}, IMG_OK = false;
+let orderWatchTimer = null, lastSeenOrderId = null, unseenOrders = 0;
+function updateOrdersBadge() {
+  const b = document.querySelector('.nav [data-t="orders"]');
+  if (!b) return;
+  let badge = b.querySelector('.order-notice');
+  if (unseenOrders > 0) {
+    if (!badge) { badge = document.createElement('span'); badge.className = 'order-notice'; badge.style.cssText = 'display:inline-flex;align-items:center;justify-content:center;min-width:20px;height:20px;margin-inline-start:7px;padding:0 6px;border-radius:20px;background:#dc2626;color:#fff;font-size:12px;font-weight:700'; b.append(badge); }
+    badge.textContent = unseenOrders > 99 ? '99+' : String(unseenOrders);
+  } else if (badge) badge.remove();
+}
+function startOrderWatch() {
+  if (orderWatchTimer) clearInterval(orderWatchTimer);
+  const check = async () => {
+    if (!ME) return;
+    try {
+      const d = await api('/api/admin/orders?limit=1&page=1');
+      const newest = d.items && d.items[0];
+      if (!newest) { if (lastSeenOrderId === null) lastSeenOrderId = 0; return; }
+      const id = Number(newest.id);
+      if (lastSeenOrderId === null) { lastSeenOrderId = id; return; }
+      if (id > lastSeenOrderId) {
+        const added = Math.max(1, id - lastSeenOrderId);
+        lastSeenOrderId = id;
+        unseenOrders += added;
+        updateOrdersBadge();
+        toast('🔔 طلب جديد وصل! رقم الطلب: ' + newest.order_number);
+        if ('Notification' in window && Notification.permission === 'granted') {
+          try { new Notification('طلب جديد - هايبر الطاهرة', { body: 'طلب رقم ' + newest.order_number + ' من ' + newest.customer_name + ' — ' + money(newest.total), tag: 'hyper-order-' + id }); } catch {}
+        }
+        if (location.hash === '#orders') window.dispatchEvent(new Event('hyper-new-order'));
+      }
+    } catch {}
+  };
+  check();
+  orderWatchTimer = setInterval(check, 15000);
+}
+
 
 async function api(path, o = {}) {
   const headers = { 'x-requested-with': 'fetch' };
@@ -110,16 +147,25 @@ async function start() {
 const TABS = [['stats', 'الإحصائيات'], ['orders', 'الطلبات'], ['products', 'المنتجات'], ['categories', 'الأقسام'], ['offers', 'العروض والخصومات'], ['customers', 'العملاء'], ['media', 'صور الموقع والبنرات'], ['settings', 'إعدادات المتجر']];
 const VIEWS = {};
 function layout() {
-  $('#root').innerHTML = `<div class="top"><div class="bar"><h1>لوحة تحكم هايبر الطاهرة 🌿</h1><span class="who">${esc(ME.display_name || ME.username)}</span><a class="btn sm sec" href="/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#9fb59a">المتجر</a><button class="btn sm sec" id="pw" style="background:transparent;color:#fff;border-color:#9fb59a">كلمة المرور</button><button class="btn sm" id="out" style="background:#0D2F20">خروج</button></div>
+  $('#root').innerHTML = `<div class="top"><div class="bar"><h1>لوحة تحكم هايبر الطاهرة 🌿</h1><span class="who">${esc(ME.display_name || ME.username)}</span><a class="btn sm sec" href="/" target="_blank" rel="noopener" style="background:transparent;color:#fff;border-color:#9fb59a">المتجر</a><button class="btn sm sec" id="notif" style="background:transparent;color:#fff;border-color:#9fb59a">تفعيل إشعارات الطلبات</button><button class="btn sm sec" id="pw" style="background:transparent;color:#fff;border-color:#9fb59a">كلمة المرور</button><button class="btn sm" id="out" style="background:#0D2F20">خروج</button></div>
     <nav class="nav" aria-label="التنقل">${TABS.map(([k, l]) => `<button data-t="${k}">${l}</button>`).join('')}</nav></div><main id="view"></main>`;
   $('.nav').onclick = (e) => { const b = e.target.closest('[data-t]'); if (b) location.hash = '#' + b.dataset.t; };
   $('#out').onclick = guard(async () => { await api('/api/admin/logout', { method: 'POST', body: {} }); ME = null; start(); });
+  $('#notif').onclick = async () => {
+    if (!('Notification' in window)) { toast('المتصفح لا يدعم إشعارات النظام', true); return; }
+    try {
+      const permission = await Notification.requestPermission();
+      if (permission === 'granted') { toast('تم تفعيل إشعارات الطلبات على هذا الجهاز'); new Notification('هايبر الطاهرة', { body: 'تم تفعيل إشعارات الطلبات بنجاح' }); }
+      else toast('لم يتم السماح بالإشعارات. فعّلها من إعدادات المتصفح.', true);
+    } catch { toast('تعذر تفعيل الإشعارات على هذا الجهاز', true); }
+  };
   $('#pw').onclick = () => modal('تغيير كلمة المرور', `<div class="mini"><label class="f">كلمة المرور الحالية<input type="password" id="p0" autocomplete="current-password"></label><label class="f">كلمة المرور الجديدة (10 أحرف+، حروف وأرقام)<input type="password" id="p1" autocomplete="new-password"></label></div>`, { onSave: async (bg, close) => { await api('/api/admin/change-password', { method: 'POST', body: { current_password: $('#p0', bg).value, new_password: $('#p1', bg).value } }); toast('تم تغيير كلمة المرور'); close(); } });
-  window.onhashchange = show; show();
+  window.onhashchange = show; show(); startOrderWatch();
 }
 function show() {
   const k = (location.hash.slice(1) || 'stats').split('?')[0];
   const key = VIEWS[k] ? k : 'stats';
+  if (key === 'orders' && unseenOrders) { unseenOrders = 0; updateOrdersBadge(); }
   $$('.nav button').forEach((b) => b.classList.toggle('on', b.dataset.t === key));
   VIEWS[key]($('#view')).catch((e) => { $('#view').innerHTML = `<div class="err-box">${esc(e.message)}</div>`; });
 }
@@ -158,6 +204,7 @@ VIEWS.orders = async (el) => {
   $('#ot').onchange = (e) => { OQ.to = e.target.value; reset(); };
   $('#ol').onclick = (e) => { const b = e.target.closest('[data-o]'); if (b) orderDetail(+b.dataset.o, load); };
   load();
+  window.addEventListener('hyper-new-order', load);
 };
 const guardedDetail = guard(async (id, after) => {
   const d = await api('/api/admin/orders/' + id), o = d.order;
