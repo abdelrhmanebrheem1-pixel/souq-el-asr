@@ -44,8 +44,8 @@ jobs:
           from pathlib import Path
           path = Path("android/app/build.gradle")
           content = path.read_text()
-          content, code_count = re.subn(r"versionCode\\s+\\d+", "versionCode 1", content, count=1)
-          content, name_count = re.subn(r"versionName\\s+['\"][^'\"]+['\"]", "versionName '1.0.0'", content, count=1)
+          content, code_count = re.subn(r"versionCode\s+\d+", "versionCode 1", content, count=1)
+          content, name_count = re.subn(r"versionName\s+['\"][^'\"]+['\"]", "versionName '1.0.0'", content, count=1)
           if code_count != 1 or name_count != 1:
               raise SystemExit("Could not safely set Android versionCode/versionName")
           path.write_text(content)
