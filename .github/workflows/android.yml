@@ -49,15 +49,15 @@ jobs:
               stripped = line.strip()
               indent = line[:len(line) - len(line.lstrip())]
               if stripped.startswith("versionCode"):
-                  lines[index] = indent + "versionCode 1"
+                  lines[index] = indent + "versionCode 2"
                   code_found = True
               elif stripped.startswith("versionName"):
-                  lines[index] = indent + 'versionName "1.0.0"'
+                  lines[index] = indent + 'versionName "1.0.1"'
                   name_found = True
           if not code_found or not name_found:
               raise SystemExit("Could not safely set Android versionCode/versionName")
           path.write_text("\n".join(lines) + "\n")
-          print("Configured versionCode=1, versionName=1.0.0")
+          print("Configured versionCode=2, versionName=1.0.1")
           PY
 
       - name: Set up Java
