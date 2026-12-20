@@ -3,3 +3,10 @@ node_modules
 .dev.vars
 .env
 dist
+
+# Android signing material — never commit these files
+*.jks
+*.keystore
+*.p12
+*.base64.txt
+android/release.keystore
