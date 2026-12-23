@@ -66,7 +66,7 @@ jobs:
           distribution: temurin
           java-version: '21'
 
-      - name: Build signed Google Play AAB
+      - name: Build signed Google Play AAB and installable APK
         if: ${{ env.HAS_SIGNING == 'true' }}
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 || secrets.ANDROID_KEYSTORE_BASE64 }}
@@ -95,14 +95,23 @@ jobs:
           EOF
           echo "apply from: 'signing.gradle'" >> android/app/build.gradle
           cd android
-          ./gradlew bundleRelease
+          ./gradlew bundleRelease assembleRelease
 
-      - name: Upload signed AAB
+      - name: Upload signed Google Play AAB
         if: ${{ env.HAS_SIGNING == 'true' }}
         uses: actions/upload-artifact@v4
         with:
           name: hyper-altahara-google-play-aab
           path: android/app/build/outputs/bundle/release/app-release.aab
+          if-no-files-found: error
+          retention-days: 14
+
+      - name: Upload signed installable APK
+        if: ${{ env.HAS_SIGNING == 'true' }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: hyper-altahara-installable-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 14
 
