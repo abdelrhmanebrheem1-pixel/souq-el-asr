@@ -1,7 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-<rect width="512" height="512" rx="112" fill="#152B4A"/>
-<rect x="38" y="38" width="436" height="436" rx="92" fill="#1D6848"/>
-<path d="M150 195h212l-18 190H168z" fill="#F7F1E5" stroke="#D9C69A" stroke-width="12" stroke-linejoin="round"/>
-<path d="M195 195c0-42 24-70 61-70s61 28 61 70" fill="none" stroke="#F7F1E5" stroke-width="18" stroke-linecap="round"/>
-<path d="M256 235v105m-45-52h90" stroke="#1D6848" stroke-width="22" stroke-linecap="round"/>
+<defs>
+ <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#8f0909"/><stop offset="1" stop-color="#310307"/></linearGradient>
+ <linearGradient id="wood" x2="0" y2="1"><stop stop-color="#a85a20"/><stop offset=".5" stop-color="#5c260d"/><stop offset="1" stop-color="#2e1008"/></linearGradient>
+ <linearGradient id="gold" x2="0" y2="1"><stop stop-color="#fff36a"/><stop offset=".45" stop-color="#ffc400"/><stop offset="1" stop-color="#b66a00"/></linearGradient>
+</defs>
+<rect width="512" height="512" rx="112" fill="url(#bg)"/>
+<rect x="28" y="28" width="456" height="456" rx="92" fill="url(#wood)" stroke="url(#gold)" stroke-width="12"/>
+<rect x="48" y="48" width="416" height="416" rx="78" fill="none" stroke="#ffdf62" stroke-width="3"/>
+<g transform="translate(150 64)" fill="none" stroke="#fff" stroke-width="13" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M0 0h28l22 100h150l24-76H42"/>
+ <path d="M62 47h145M70 73h129M102 29l8 69m47-69v69"/>
+ <circle cx="76" cy="124" r="13" fill="#fff"/><circle cx="184" cy="124" r="13" fill="#fff"/>
+</g>
+<text x="256" y="325" text-anchor="middle" direction="rtl" unicode-bidi="plaintext" font-family="sans-serif" font-size="78" font-weight="900" fill="url(#gold)" stroke="#5a1600" stroke-width="5" paint-order="stroke">الطاهره</text>
+<path d="M100 365 Q256 405 412 365" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round"/>
 </svg>
