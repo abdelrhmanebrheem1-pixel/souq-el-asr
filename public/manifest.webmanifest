@@ -1,16 +1,16 @@
 {
   "id": "/",
-  "name": "هايبر الطاهرة",
-  "short_name": "هايبر الطاهرة",
-  "description": "تسوّق احتياجاتك بسهولة من هايبر الطاهرة",
+  "name": "هايبر الطاهره",
+  "short_name": "الطاهره",
+  "description": "تسوّق احتياجاتك بسهولة من هايبر الطاهره",
   "lang": "ar",
   "dir": "rtl",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#ffffff",
-  "theme_color": "#152B4A",
+  "background_color": "#310307",
+  "theme_color": "#8f0909",
   "icons": [
     { "src": "/icons/app-icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
   ]
