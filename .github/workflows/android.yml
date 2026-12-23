@@ -36,6 +36,8 @@ jobs:
         run: |
           npx cap add android
           npx cap sync android
+          npm install --no-save sharp
+          node scripts/generate-android-icons.mjs
 
       - name: Set Android release version
         run: |
@@ -49,15 +51,15 @@ jobs:
               stripped = line.strip()
               indent = line[:len(line) - len(line.lstrip())]
               if stripped.startswith("versionCode"):
-                  lines[index] = indent + "versionCode 2"
+                  lines[index] = indent + "versionCode 3"
                   code_found = True
               elif stripped.startswith("versionName"):
-                  lines[index] = indent + 'versionName "1.0.1"'
+                  lines[index] = indent + 'versionName "1.0.2"'
                   name_found = True
           if not code_found or not name_found:
               raise SystemExit("Could not safely set Android versionCode/versionName")
           path.write_text("\n".join(lines) + "\n")
-          print("Configured versionCode=2, versionName=1.0.1")
+          print("Configured versionCode=3, versionName=1.0.2")
           PY
 
       - name: Set up Java
